@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Faça login na Master Burguer - Acesse sua conta para pedidos rápidos e acompanhamento de entregas.">
+  <meta name="keywords" content="login, Master Burguer, conta, acesso, autenticação">
+  <title>Login - Master Burguer</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<script src="cart.js" defer></script>
+<body class="theme-spacex">
+  <nav class="spacex-nav" role="navigation" aria-label="Menu principal">
+    <div class="nav-container">
+        <img src="logo.png1.jpeg" alt="Master Burguer - Street Burgers" class="logo-img">
+      <div class="nav-links">
+        <a href="cardapio.html">CARDÁPIO</a>
+        <a href="pedido.html">PEDIDO</a>
+        <a href="login.html">LOGIN</a>
+        <a href="cadastro.html">CADASTRO</a>
+      </div>
+      <button id="navCartBtn" class="nav-cart" aria-label="Abrir carrinho" onclick="toggleCart()">
+        🧺 <span class="cart-count">0</span>
+      </button>
+      <button class="nav-menu-toggle" aria-label="Menu mobile">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main role="main">
+    <div class="auth-container auth-page">
+      <div class="auth-card auth-card-modern">
+        <div class="auth-header">
+          <div class="auth-header-icon">🔐</div>
+          <h2>Fazer Login</h2>
+          <p>Entre na sua conta para pedidos mais rápidos e ofertas exclusivas.</p>
+          <div class="login-info">
+            <p class="login-info-title">Ao acessar você aproveita:</p>
+            <ul>
+              <li>Histórico de pedidos</li>
+              <li>Ofertas exclusivas</li>
+              <li>Pedidos mais rápidos</li>
+              <li>Pagamento salvo</li>
+              <li>Programa de fidelidade</li>
+            </ul>
+          </div>
+        </div>
+
+        <form action="config.php" method= "POST" class="auth-form" id="loginForm" role="form" aria-label="Formulário de login">
+          <div class="form-group">
+            <label for="email-login">E-mail</label>
+            <input type="email" id="email-login" name="email" required aria-describedby="email-login-error" placeholder="seu@email.com">
+            <span id="email-login-error" class="error-message" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="senha-login">Senha</label>
+            <div class="password-input">
+              <input type="password" id="senha-login" name="senha" required aria-describedby="senha-login-error" placeholder="Sua senha">
+              <button type="button" class="toggle-password" onclick="togglePassword('senha-login')" aria-label="Mostrar/ocultar senha">
+                👁️
+              </button>
+            </div>
+            <span id="senha-login-error" class="error-message" aria-live="polite"></span>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="lembrar-login" name="lembrar">
+              <span class="checkmark"></span>
+              Lembrar de mim
+            </label>
+            <a href="#" class="forgot-password" aria-label="Esqueci minha senha">Esqueci minha senha</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Não tem uma conta? <a href="cadastro.html" aria-label="Criar nova conta">Cadastre-se aqui</a></p>
+        </div>
+
+        <!-- Links rápidos -->
+        <div class="quick-links">
+          <a href="cardapio.html" class="btn btn-primary btn-full btn-large">🍔 VER CARDÁPIO</a>
+          <a href="index.html#sobre" class="btn btn-secondary btn-full btn-large">📖 SABIA MAIS</a>
+        </div>
+
+        <!-- Opção de continuar como visitante -->
+        <div class="visitor-option">
+          <a href="cardapio.html" class="btn btn-tertiary btn-full">Continuar como Visitante</a>
+        </div>
+
+        <!-- Login rápido para demonstração -->
+        <div class="demo-login">
+          <details>
+            <summary class="demo-summary">🔧 Ferramentas de Desenvolvimento</summary>
+            <div class="demo-content">
+          <p>Use estas credenciais demo para testar o fluxo da Master Burguer:</p>
+          <div class="demo-credentials">
+            <p><strong>E-mail:</strong> demo@masterburguer.com</p>
+            <p><strong>Senha:</strong> demo123</p>
+          </div>
+              <button type="button" class="btn btn-secondary btn-small" onclick="preencherDemo()">Usar Credenciais Demo</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer role="contentinfo">
+    <p>© 2026 Master Burguer — Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    // Validação do formulário de login
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      if (!validarLogin()) {
+        e.preventDefault();
+        return;
+      }
+
+      const submitBtn = document.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Entrando...';
+      submitBtn.disabled = true;
+      // deixa o POST seguir para o PHP (config.php)
+    });
+
+    function validarLogin() {
+      let valido = true;
+      
+      // Limpar erros anteriores
+      document.querySelectorAll('.error-message').forEach(error => {
+        error.textContent = '';
+      });
+
+      const email = document.getElementById('email-login').value;
+      const senha = document.getElementById('senha-login').value;
+
+      // Validar email
+      if (!email.trim()) {
+        mostrarErro('email-login', 'E-mail é obrigatório');
+        valido = false;
+      } else if (!validarEmail(email)) {
+        mostrarErro('email-login', 'E-mail inválido');
+        valido = false;
+      }
+
+      // Validar senha
+      if (!senha.trim()) {
+        mostrarErro('senha-login', 'Senha é obrigatória');
+        valido = false;
+      } else if (senha.length < 6) {
+        mostrarErro('senha-login', 'Senha deve ter pelo menos 6 caracteres');
+        valido = false;
+      }
+
+      return valido;
+    }
+
+    function mostrarErro(campo, mensagem) {
+      const errorElement = document.getElementById(campo + '-error');
+      errorElement.textContent = mensagem;
+    }
+
+    function validarEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function togglePassword(inputId) {
+      const input = document.getElementById(inputId);
+      const button = input.nextElementSibling;
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        button.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        button.textContent = '👁️';
+      }
+    }
+
+    function preencherDemo() {
+      document.getElementById('email-login').value = 'demo@lahamburguesa.com';
+      document.getElementById('senha-login').value = 'demo123';
+    }
+  </script>
+
+  <!-- Carrinho Flutuante -->
+  <div id="cartFloat" class="cart-float cart-float-panel cart-float-bottom" aria-hidden="true">
+    <div class="cart-header">
+      <h3>🛒 Carrinho</h3>
+      <span class="cart-summary-count">0 itens</span>
+      <button type="button" class="cart-close" onclick="toggleCart()" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total cart-total-row">
+        <strong>Total</strong>
+        <span>R$ <span class="cart-total-value" id="cartTotal">0,00</span></span>
+      </div>
+      <button type="button" class="cart-btn-checkout" onclick="goToCheckout()">Finalizar Pedido</button>
+      <button type="button" class="cart-btn-continue" onclick="toggleCart()">Continuar Comprando</button>
+      <button type="button" class="cart-btn-clear" onclick="clearCart()">Limpar Carrinho</button>
+    </div>
+  </div>
+
+</body>
+</html>
+
+

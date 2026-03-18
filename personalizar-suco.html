@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escolher sabor do suco - Master Burguer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-spacex">
+  <nav class="spacex-nav" role="navigation" aria-label="Menu principal">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="logo.png1.jpeg" alt="Master Burguer" class="logo-img">
+      </a>
+      <div class="nav-links">
+        <a href="cardapio.html">CARDÁPIO</a>
+        <a href="pedido.html">PEDIDO</a>
+        <a href="login.html">LOGIN</a>
+        <a href="cadastro.html">CADASTRO</a>
+      </div>
+      <button id="navCartBtn" class="nav-cart" aria-label="Abrir carrinho" onclick="toggleCart()">
+        🧺 <span class="cart-count">0</span>
+      </button>
+      <button class="nav-menu-toggle" aria-label="Menu mobile">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main role="main" class="personalizar-main">
+    <div class="personalizar-container">
+      <a href="cardapio.html" class="personalizar-back">← Voltar ao cardápio</a>
+
+      <header class="personalizar-header">
+        <h1>🍊 Escolha o sabor do suco</h1>
+        <p>Sucos naturais e água de coco - 300ml. Selecione e adicione ao carrinho.</p>
+      </header>
+
+      <div class="personalizar-card personalizar-card-bebidas">
+        <div class="personalizar-bebidas-grid personalizar-bebidas-sem-img" id="sucosGrid">
+          <article class="personalizar-bebida-item" data-id="suco-laranja" data-nome="Suco Natural de Laranja" data-preco="7.5">
+            <div class="personalizar-bebida-info">
+              <h3>Suco Natural de Laranja</h3>
+              <p>Suco fresco de laranja - 300ml</p>
+              <p class="personalizar-bebida-price">R$ 7,50</p>
+              <button type="button" class="btn personalizar-btn-add" data-id="suco-laranja" data-nome="Suco Natural de Laranja" data-preco="7.5">Adicionar ao Carrinho</button>
+            </div>
+          </article>
+
+          <article class="personalizar-bebida-item" data-id="suco-morango" data-nome="Suco Natural de Morango" data-preco="7.5">
+            <div class="personalizar-bebida-info">
+              <h3>Suco Natural de Morango</h3>
+              <p>Suco fresco de morango - 300ml</p>
+              <p class="personalizar-bebida-price">R$ 7,50</p>
+              <button type="button" class="btn personalizar-btn-add" data-id="suco-morango" data-nome="Suco Natural de Morango" data-preco="7.5">Adicionar ao Carrinho</button>
+            </div>
+          </article>
+
+          <article class="personalizar-bebida-item" data-id="suco-maca" data-nome="Suco Natural de Maçã" data-preco="7">
+            <div class="personalizar-bebida-info">
+              <h3>Suco Natural de Maçã</h3>
+              <p>Suco fresco de maçã - 300ml</p>
+              <p class="personalizar-bebida-price">R$ 7,00</p>
+              <button type="button" class="btn personalizar-btn-add" data-id="suco-maca" data-nome="Suco Natural de Maçã" data-preco="7">Adicionar ao Carrinho</button>
+            </div>
+          </article>
+
+          <article class="personalizar-bebida-item" data-id="suco-limao" data-nome="Suco Natural de Limão" data-preco="6.5">
+            <div class="personalizar-bebida-info">
+              <h3>Suco Natural de Limão</h3>
+              <p>Suco fresco de limão - 300ml</p>
+              <p class="personalizar-bebida-price">R$ 6,50</p>
+              <button type="button" class="btn personalizar-btn-add" data-id="suco-limao" data-nome="Suco Natural de Limão" data-preco="6.5">Adicionar ao Carrinho</button>
+            </div>
+          </article>
+
+          <article class="personalizar-bebida-item" data-id="suco-abacaxi" data-nome="Suco Natural de Abacaxi" data-preco="7.5">
+            <div class="personalizar-bebida-info">
+              <h3>Suco Natural de Abacaxi</h3>
+              <p>Suco fresco de abacaxi - 300ml</p>
+              <p class="personalizar-bebida-price">R$ 7,50</p>
+              <button type="button" class="btn personalizar-btn-add" data-id="suco-abacaxi" data-nome="Suco Natural de Abacaxi" data-preco="7.5">Adicionar ao Carrinho</button>
+            </div>
+          </article>
+
+          <article class="personalizar-bebida-item" data-id="suco-maracuja" data-nome="Suco Natural de Maracujá" data-preco="8">
+            <div class="personalizar-bebida-info">
+              <h3>Suco Natural de Maracujá</h3>
+              <p>Suco fresco de maracujá - 300ml</p>
+              <p class="personalizar-bebida-price">R$ 8,00</p>
+              <button type="button" class="btn personalizar-btn-add" data-id="suco-maracuja" data-nome="Suco Natural de Maracujá" data-preco="8">Adicionar ao Carrinho</button>
+            </div>
+          </article>
+
+          <article class="personalizar-bebida-item" data-id="suco-uva" data-nome="Suco Natural de Uva" data-preco="7.5">
+            <div class="personalizar-bebida-info">
+              <h3>Suco Natural de Uva</h3>
+              <p>Suco fresco de uva - 300ml</p>
+              <p class="personalizar-bebida-price">R$ 7,50</p>
+              <button type="button" class="btn personalizar-btn-add" data-id="suco-uva" data-nome="Suco Natural de Uva" data-preco="7.5">Adicionar ao Carrinho</button>
+            </div>
+          </article>
+
+          <article class="personalizar-bebida-item" data-id="suco-melancia" data-nome="Suco Natural de Melancia" data-preco="7">
+            <div class="personalizar-bebida-info">
+              <h3>Suco Natural de Melancia</h3>
+              <p>Suco fresco de melancia - 300ml</p>
+              <p class="personalizar-bebida-price">R$ 7,00</p>
+              <button type="button" class="btn personalizar-btn-add" data-id="suco-melancia" data-nome="Suco Natural de Melancia" data-preco="7">Adicionar ao Carrinho</button>
+            </div>
+          </article>
+
+          <article class="personalizar-bebida-item" data-id="agua-coco" data-nome="Água de Coco" data-preco="8">
+            <div class="personalizar-bebida-info">
+              <h3>Água de Coco</h3>
+              <p>Água de coco natural - 300ml</p>
+              <p class="personalizar-bebida-price">R$ 8,00</p>
+              <button type="button" class="btn personalizar-btn-add" data-id="agua-coco" data-nome="Água de Coco" data-preco="8">Adicionar ao Carrinho</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="cartFloat" class="cart-float cart-float-panel cart-float-bottom" aria-hidden="true">
+    <div class="cart-header">
+      <span class="cart-summary-count">0 itens</span>
+      <h3>🛒 Carrinho</h3>
+      <button class="cart-close" onclick="toggleCart()" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total cart-total-row">
+        <strong>Total</strong>
+        <span>R$ <span class="cart-total-value" id="cartTotal">0,00</span></span>
+      </div>
+      <button class="cart-btn-checkout" onclick="goToCheckout()">Finalizar Pedido</button>
+      <button class="cart-btn-continue" onclick="toggleCart()">Continuar Comprando</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".personalizar-btn-add[data-id]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.dataset.id;
+            const nome = btn.dataset.nome;
+            const preco = Number(btn.dataset.preco || 0);
+
+            if (typeof addToCart === "function") {
+              addToCart(id, nome, preco);
+              if (typeof showNotification === "function") {
+                showNotification(nome + " adicionado ao carrinho.");
+              }
+              window.location.href = "cardapio.html";
+            } else {
+              alert(nome + " - R$ " + preco.toFixed(2).replace(".", ","));
+            }
+          });
+        });
+      });
+    })();
+  </script>
+  <script src="cart.js" defer></script>
+</body>
+</html>

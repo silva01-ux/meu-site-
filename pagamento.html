@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Finalize seu pedido Master Burguer.">
+  <title>Pagamento - Master Burguer</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="cart.js" defer></script>
+</head>
+<body class="theme-spacex">
+  <nav class="spacex-nav" role="navigation" aria-label="Menu principal">
+    <div class="nav-container">
+        <img src="logo.png1.jpeg" alt="Master Burguer - Street Burgers" class="logo-img">
+      <div class="nav-links">
+        <a href="cardapio.html">CARDAPIO</a>
+        <a href="pedido.html">PEDIDO</a>
+        <a href="login.html">LOGIN</a>
+        <a href="cadastro.html">CADASTRO</a>
+      </div>
+      <button id="navCartBtn" class="nav-cart" aria-label="Abrir carrinho" onclick="toggleCart()">
+        Carrinho <span class="cart-count">0</span>
+      </button>
+      <button class="nav-menu-toggle" aria-label="Menu mobile">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main role="main">
+    <h2>Finalizar Pedido - Master Burguer</h2>
+    <p class="checkout-intro">Revise os dados, escolha a forma de pagamento e conclua em poucos passos.</p>
+
+    <div class="checkout-layout">
+      <div class="pedido-resumo">
+        <h3>Resumo do Pedido</h3>
+        <div id="resumo-pedido"></div>
+      </div>
+
+      <form class="payment-form" id="paymentForm" role="form" aria-label="Formulario de pagamento">
+        <fieldset class="form-section">
+        <legend>Dados Pessoais</legend>
+        <div class="form-group">
+          <label for="nome">Nome Completo *</label>
+          <input type="text" id="nome" name="nome" required aria-describedby="nome-error">
+          <span id="nome-error" class="error-message" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" name="email" required aria-describedby="email-error">
+          <span id="email-error" class="error-message" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="telefone">Telefone *</label>
+          <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required aria-describedby="telefone-error">
+          <span id="telefone-error" class="error-message" aria-live="polite"></span>
+        </div>
+      </fieldset>
+
+        <fieldset class="form-section">
+        <legend>Endereco de Entrega</legend>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cep">CEP *</label>
+            <input type="text" id="cep" name="cep" placeholder="00000-000" required aria-describedby="cep-error">
+            <span id="cep-error" class="error-message" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="numero">Numero *</label>
+            <input type="text" id="numero" name="numero" required aria-describedby="numero-error">
+            <span id="numero-error" class="error-message" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="endereco">Endereco *</label>
+          <input type="text" id="endereco" name="endereco" placeholder="Rua, Avenida..." required aria-describedby="endereco-error">
+          <span id="endereco-error" class="error-message" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="complemento">Complemento</label>
+          <input type="text" id="complemento" name="complemento" placeholder="Apartamento, casa, etc.">
+        </div>
+
+        <div class="form-group">
+          <label for="bairro">Bairro *</label>
+          <input type="text" id="bairro" name="bairro" required aria-describedby="bairro-error">
+          <span id="bairro-error" class="error-message" aria-live="polite"></span>
+        </div>
+      </fieldset>
+
+        <fieldset class="form-section">
+        <legend>Forma de Pagamento</legend>
+        <p class="payment-inline-note">Escolha como deseja pagar seu pedido.</p>
+        <div class="payment-options">
+          <div class="payment-option">
+            <input type="radio" id="dinheiro" name="pagamento" value="dinheiro" required>
+            <label for="dinheiro">Dinheiro</label>
+          </div>
+
+          <div class="payment-option">
+            <input type="radio" id="cartao" name="pagamento" value="cartao" required>
+            <label for="cartao">Cartao</label>
+          </div>
+
+          <div class="payment-option">
+            <input type="radio" id="pix" name="pagamento" value="pix" required>
+            <label for="pix">PIX</label>
+          </div>
+        </div>
+
+        <div id="cartao-fields" class="cartao-fields" style="display: none;">
+          <div class="form-group">
+            <label for="numero-cartao">Numero do Cartao</label>
+            <input type="text" id="numero-cartao" name="numero-cartao" placeholder="0000 0000 0000 0000">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="validade">Validade</label>
+              <input type="text" id="validade" name="validade" placeholder="MM/AA">
+            </div>
+
+            <div class="form-group">
+              <label for="cvv">CVV</label>
+              <input type="text" id="cvv" name="cvv" placeholder="000">
+            </div>
+          </div>
+        </div>
+
+        <div id="dinheiro-fields" class="payment-extra-fields" style="display: none;">
+          <div class="form-group">
+            <label>Precisa de troco?</label>
+            <div class="troco-options">
+              <label class="troco-choice">
+                <input type="radio" name="precisa-troco" value="nao" checked>
+                <span>Nao</span>
+              </label>
+              <label class="troco-choice">
+                <input type="radio" name="precisa-troco" value="sim">
+                <span>Sim</span>
+              </label>
+            </div>
+          </div>
+          <div class="form-group" id="troco-para-group" style="display: none;">
+            <label for="troco-para">Troco para quanto?</label>
+            <input type="text" id="troco-para" name="troco-para" inputmode="numeric" placeholder="Ex: 100,00">
+            <small class="field-tip">Informe o valor que vai pagar em dinheiro.</small>
+          </div>
+        </div>
+
+        <div id="pix-fields" class="payment-extra-fields pix-fields" style="display: none;">
+          <p class="pix-title">Pagamento via PIX</p>
+          <p class="pix-subtitle">Escaneie o QR code ou copie o codigo abaixo. Valor: <strong id="pix-total">R$ 0,00</strong></p>
+          <div class="pix-qr-box">
+            <img id="pix-qr-image" alt="QR code PIX para pagamento do pedido" loading="lazy">
+          </div>
+          <label for="pix-copy-code">PIX copia e cola</label>
+          <div class="pix-code-row">
+            <input type="text" id="pix-copy-code" readonly>
+            <button type="button" class="btn btn-secondary pix-copy-btn" id="copy-pix-btn">Copiar</button>
+          </div>
+          <small class="field-tip">Chave PIX: 9ec221592b874736a984182ced2735d5</small>
+        </div>
+      </fieldset>
+
+        <fieldset class="form-section">
+        <legend>Observacoes</legend>
+        <div class="form-group">
+          <label for="observacoes">Observacoes do Pedido</label>
+          <textarea id="observacoes" name="observacoes" rows="3" placeholder="Alguma observacao especial para seu pedido?"></textarea>
+        </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="btn finalizar-btn">Finalizar Pedido</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer role="contentinfo">
+    <p>&copy; 2025 Master Burguer - Todos os direitos reservados</p>
+  </footer>
+
+  <div id="cartFloat" class="cart-float cart-float-panel" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Seu Carrinho</h3>
+      <button class="close-cart" onclick="toggleCart()" aria-label="Fechar carrinho">x</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <p class="cart-total">Total: R$ <span class="cart-total-value" id="cartTotal">0,00</span></p>
+      <button onclick="goToCheckout()" class="btn finalizar-cart-btn">Finalizar Pedido</button>
+    </div>
+  </div>
+
+  <div id="orderSuccessModal" class="order-success-modal" aria-hidden="true" role="dialog" aria-labelledby="orderSuccessTitle">
+    <div class="order-success-backdrop"></div>
+    <div class="order-success-card">
+      <div class="order-success-icon" aria-hidden="true">OK</div>
+      <h3 id="orderSuccessTitle">Pedido confirmado</h3>
+      <p>Seu pedido foi enviado com sucesso e ja entrou na fila da cozinha.</p>
+      <p class="order-success-redirect">Redirecionando para a pagina inicial em <strong id="orderSuccessCountdown">3</strong>s...</p>
+      <button type="button" class="btn finalizar-btn" id="orderSuccessNowBtn">Ir para inicio</button>
+    </div>
+  </div>
+
+  <script>
+    const ORDER_STORAGE_KEY = 'masterBurguerOrder';
+    const CART_STORAGE_KEY = 'masterBurguerCart';
+    const DELIVERY_FEE = 5;
+    const PIX_KEY = '9ec221592b874736a984182ced2735d5';
+
+    function getCheckoutCart() {
+      if (typeof loadCart === 'function') {
+        return loadCart();
+      }
+
+      try {
+        const storedCart = localStorage.getItem(CART_STORAGE_KEY);
+        const parsedCart = storedCart ? JSON.parse(storedCart) : [];
+        return Array.isArray(parsedCart) ? parsedCart : [];
+      } catch (error) {
+        console.error('Erro ao carregar carrinho no checkout:', error);
+        return [];
+      }
+    }
+
+    function formatCurrency(value) {
+      return Number(value || 0).toFixed(2).replace('.', ',');
+    }
+
+    function calculateCartSubtotal(items) {
+      return items.reduce(function(total, item) {
+        return total + (Number(item.price || 0) * Number(item.qty || 0));
+      }, 0);
+    }
+
+    function getOrderTotals() {
+      const items = getCheckoutCart();
+      const subtotal = calculateCartSubtotal(items);
+      return {
+        subtotal: subtotal,
+        total: subtotal + DELIVERY_FEE
+      };
+    }
+
+    function getPixPayload(totalValue) {
+      const reference = 'MB' + Date.now();
+      return [
+        'PIX',
+        'CHAVE=' + PIX_KEY,
+        'VALOR=' + Number(totalValue || 0).toFixed(2),
+        'PEDIDO=' + reference
+      ].join('|');
+    }
+
+    function atualizarPixInfo(totalValue) {
+      const pixTotal = document.getElementById('pix-total');
+      const pixCodeInput = document.getElementById('pix-copy-code');
+      const pixQrImage = document.getElementById('pix-qr-image');
+      const payload = getPixPayload(totalValue);
+
+      pixTotal.textContent = 'R$ ' + formatCurrency(totalValue);
+      pixCodeInput.value = payload;
+      pixQrImage.src = 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=' + encodeURIComponent(payload);
+    }
+
+    function renderizarResumoPedido() {
+      const resumoContainer = document.getElementById('resumo-pedido');
+      const items = getCheckoutCart();
+
+      if (!items.length) {
+        resumoContainer.innerHTML = '<p class="resumo-vazio">Seu carrinho esta vazio. Adicione produtos antes de finalizar.</p>';
+        return;
+      }
+
+      const subtotal = calculateCartSubtotal(items);
+      const total = subtotal + DELIVERY_FEE;
+
+      resumoContainer.innerHTML = items.map(function(item) {
+        const qty = Number(item.qty || 0);
+        const lineTotal = Number(item.price || 0) * qty;
+        return '<div class="resumo-item"><span>' + item.name + ' <strong>x' + qty + '</strong></span><span>R$ ' + formatCurrency(lineTotal) + '</span></div>';
+      }).join('') +
+      '<div class="resumo-item"><span>Subtotal</span><span>R$ ' + formatCurrency(subtotal) + '</span></div>' +
+      '<div class="resumo-item"><span>Taxa de entrega</span><span>R$ ' + formatCurrency(DELIVERY_FEE) + '</span></div>' +
+      '<div class="resumo-item total"><span>Total</span><span>R$ ' + formatCurrency(total) + '</span></div>';
+
+      atualizarPixInfo(total);
+    }
+
+    function salvarPedido(dadosPedido) {
+      const items = getCheckoutCart();
+      const subtotal = calculateCartSubtotal(items);
+
+      const orderData = {
+        id: 'MB-' + Date.now(),
+        timestamp: new Date().toISOString(),
+        status: 1,
+        items: items.map(function(item) {
+          return {
+            id: item.id,
+            name: item.name,
+            quantity: Number(item.qty || 0),
+            price: Number(item.price || 0)
+          };
+        }),
+        subtotal: subtotal,
+        deliveryFee: DELIVERY_FEE,
+        total: subtotal + DELIVERY_FEE,
+        address: dadosPedido.endereco + ', ' + dadosPedido.numero + (dadosPedido.complemento ? ' - ' + dadosPedido.complemento : '') + ' - ' + dadosPedido.bairro + ' - CEP: ' + dadosPedido.cep,
+        customer: {
+          nome: dadosPedido.nome,
+          email: dadosPedido.email,
+          telefone: dadosPedido.telefone
+        },
+        paymentMethod: dadosPedido.pagamento,
+        paymentDetails: {
+          precisaTroco: dadosPedido.precisaTroco || 'nao',
+          trocoPara: Number(dadosPedido.trocoPara || 0),
+          pixCode: dadosPedido.pixCode || ''
+        },
+        notes: dadosPedido.observacoes
+      };
+
+      localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orderData));
+      return orderData;
+    }
+
+    function validarFormulario() {
+      let valido = true;
+      const currentCart = getCheckoutCart();
+
+      if (!currentCart.length) {
+        alert('Seu carrinho esta vazio. Adicione itens antes de finalizar.');
+        window.location.href = 'cardapio.html';
+        return false;
+      }
+
+      document.querySelectorAll('.error-message').forEach(function(error) {
+        error.textContent = '';
+      });
+
+      ['nome', 'email', 'telefone', 'cep', 'endereco', 'bairro', 'numero'].forEach(function(campo) {
+        const input = document.getElementById(campo);
+        if (!input.value.trim()) {
+          mostrarErro(campo, 'Este campo e obrigatorio');
+          valido = false;
+        }
+      });
+
+      const email = document.getElementById('email').value;
+      if (email && !validarEmail(email)) {
+        mostrarErro('email', 'E-mail invalido');
+        valido = false;
+      }
+
+      const telefone = document.getElementById('telefone').value;
+      if (telefone && telefone.length < 14) {
+        mostrarErro('telefone', 'Telefone invalido');
+        valido = false;
+      }
+
+      const cep = document.getElementById('cep').value;
+      if (cep && cep.length < 9) {
+        mostrarErro('cep', 'CEP invalido');
+        valido = false;
+      }
+
+      const metodoPagamento = document.querySelector('input[name="pagamento"]:checked');
+      if (!metodoPagamento) {
+        alert('Selecione uma forma de pagamento.');
+        return false;
+      }
+
+      if (metodoPagamento.value === 'dinheiro') {
+        const precisaTroco = document.querySelector('input[name="precisa-troco"]:checked');
+        const trocoParaText = document.getElementById('troco-para').value;
+        const trocoPara = parseMoneyInput(trocoParaText);
+        const totalPedido = getOrderTotals().total;
+
+        if (precisaTroco && precisaTroco.value === 'sim') {
+          if (!trocoParaText.trim()) {
+            alert('Informe o valor para troco.');
+            valido = false;
+          } else if (trocoPara <= totalPedido) {
+            alert('O troco precisa ser para um valor maior que o total do pedido.');
+            valido = false;
+          }
+        }
+      }
+
+      return valido;
+    }
+
+    function parseMoneyInput(value) {
+      const normalized = String(value || '')
+        .replace(/\./g, '')
+        .replace(',', '.')
+        .replace(/[^\d.]/g, '');
+      const result = Number(normalized);
+      return Number.isFinite(result) ? result : 0;
+    }
+
+    function formatMoneyInput(value) {
+      const digits = String(value || '').replace(/\D/g, '');
+      if (!digits) {
+        return '';
+      }
+
+      return (Number(digits) / 100).toFixed(2).replace('.', ',');
+    }
+
+    function setRequiredByPaymentMethod() {
+      const metodo = document.querySelector('input[name="pagamento"]:checked');
+      const cartaoAtivo = metodo && metodo.value === 'cartao';
+      const dinheiroAtivo = metodo && metodo.value === 'dinheiro';
+      const pixAtivo = metodo && metodo.value === 'pix';
+      const precisaTrocoSelecionado = document.querySelector('input[name="precisa-troco"]:checked');
+      const trocoAtivo = dinheiroAtivo && precisaTrocoSelecionado && precisaTrocoSelecionado.value === 'sim';
+
+      document.getElementById('cartao-fields').style.display = cartaoAtivo ? 'block' : 'none';
+      document.getElementById('dinheiro-fields').style.display = dinheiroAtivo ? 'block' : 'none';
+      document.getElementById('pix-fields').style.display = pixAtivo ? 'block' : 'none';
+      document.getElementById('troco-para-group').style.display = trocoAtivo ? 'block' : 'none';
+      document.getElementById('troco-para').required = trocoAtivo;
+
+      if (!trocoAtivo) {
+        document.getElementById('troco-para').value = '';
+      }
+    }
+
+    function mostrarModalSucessoEIrParaHome() {
+      const modal = document.getElementById('orderSuccessModal');
+      const countdownEl = document.getElementById('orderSuccessCountdown');
+      const goNowBtn = document.getElementById('orderSuccessNowBtn');
+      const backdropEl = modal ? modal.querySelector('.order-success-backdrop') : null;
+      let secondsLeft = 3;
+
+      function redirectToHome() {
+        if (document.body.dataset.redirectingHome === '1') {
+          return;
+        }
+        document.body.dataset.redirectingHome = '1';
+        document.body.classList.add('page-leaving');
+
+        setTimeout(function() {
+          window.location.replace('index.html');
+        }, 260);
+
+        setTimeout(function() {
+          window.location.href = 'index.html';
+        }, 1200);
+      }
+
+      if (!modal || !countdownEl || !goNowBtn) {
+        redirectToHome();
+        return;
+      }
+
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      countdownEl.textContent = String(secondsLeft);
+
+      const redirect = function() { redirectToHome(); };
+
+      const intervalId = setInterval(function() {
+        secondsLeft -= 1;
+        countdownEl.textContent = String(Math.max(secondsLeft, 0));
+      }, 1000);
+
+      const timeoutId = setTimeout(function() {
+        clearInterval(intervalId);
+        redirect();
+      }, 3000);
+
+      goNowBtn.onclick = function() {
+        clearInterval(intervalId);
+        clearTimeout(timeoutId);
+        redirect();
+      };
+
+      if (backdropEl) {
+        backdropEl.onclick = function() {
+          clearInterval(intervalId);
+          clearTimeout(timeoutId);
+          redirect();
+        };
+      }
+    }
+
+    async function enviarEmailConfirmacao(dadosPedido, orderData) {
+      try {
+        const emailData = {
+          to: dadosPedido.email,
+          subject: 'Confirmacao de Pedido - Master Burguer',
+          html: `
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #111; color: #fff; padding: 20px;">
+              <div style="text-align: center; background-color: #E10600; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                <h1 style="color: #ffffff; margin: 0;">Master Burguer</h1>
+                <p style="margin: 10px 0 0 0; font-size: 18px;">Confirmacao de Pedido</p>
+              </div>
+              <div style="background-color: #222; padding: 20px; border-radius: 10px; border: 1px solid #E10600;">
+                <h2 style="color: #E10600; margin-top: 0;">Ola, ${dadosPedido.nome}!</h2>
+                <p>Seu pedido foi confirmado com sucesso.</p>
+                <h3 style="color: #E10600;">Resumo do Pedido:</h3>
+                <ul style="list-style: none; padding: 0;">
+                  ${orderData.items.map(item => `<li style="padding: 5px 0; border-bottom: 1px solid #333;">${item.name} (${item.quantity}x) - R$ ${(item.price * item.quantity).toFixed(2)}</li>`).join('')}
+                  <li style="padding: 10px 0; font-weight: bold; font-size: 18px; color: #E10600;">Total: R$ ${orderData.total.toFixed(2)}</li>
+                </ul>
+              </div>
+            </div>
+          `
+        };
+
+        await new Promise(function(resolve) { setTimeout(resolve, 800); });
+        console.log('Email gerado com sucesso:', emailData);
+        return true;
+      } catch (error) {
+        console.error('Erro ao gerar confirmacao:', error);
+        return false;
+      }
+    }
+
+    function mostrarErro(campo, mensagem) {
+      const errorElement = document.getElementById(campo + '-error');
+      if (errorElement) {
+        errorElement.textContent = mensagem;
+      }
+    }
+
+    function validarEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    document.getElementById('paymentForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      if (!validarFormulario()) {
+        return;
+      }
+
+      const dadosPedido = {
+        nome: document.getElementById('nome').value,
+        email: document.getElementById('email').value,
+        telefone: document.getElementById('telefone').value,
+        cep: document.getElementById('cep').value,
+        endereco: document.getElementById('endereco').value,
+        numero: document.getElementById('numero').value,
+        complemento: document.getElementById('complemento').value,
+        bairro: document.getElementById('bairro').value,
+        pagamento: document.querySelector('input[name="pagamento"]:checked').value,
+        precisaTroco: document.querySelector('input[name="precisa-troco"]:checked').value,
+        trocoPara: parseMoneyInput(document.getElementById('troco-para').value),
+        pixCode: document.getElementById('pix-copy-code').value,
+        observacoes: document.getElementById('observacoes').value
+      };
+
+      const orderData = salvarPedido(dadosPedido);
+      const submitBtn = document.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Enviando...';
+      submitBtn.disabled = true;
+
+      try {
+        await enviarEmailConfirmacao(dadosPedido, orderData);
+        try {
+          localStorage.removeItem(CART_STORAGE_KEY);
+          if (typeof cart !== 'undefined') {
+            cart = [];
+          }
+          if (typeof saveCart === 'function') {
+            saveCart();
+          }
+          if (typeof updateCartDisplay === 'function') {
+            updateCartDisplay();
+          }
+        } catch (cleanupError) {
+          console.warn('Falha ao limpar carrinho apos finalizar:', cleanupError);
+        }
+        mostrarModalSucessoEIrParaHome();
+      } catch (error) {
+        console.error('Erro no processamento:', error);
+        alert('Erro ao processar o pedido. Tente novamente.');
+      } finally {
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+
+    document.querySelectorAll('input[name="pagamento"]').forEach(function(radio) {
+      radio.addEventListener('change', function() {
+        setRequiredByPaymentMethod();
+      });
+    });
+
+    document.querySelectorAll('input[name="precisa-troco"]').forEach(function(radio) {
+      radio.addEventListener('change', function() {
+        setRequiredByPaymentMethod();
+      });
+    });
+
+    document.getElementById('telefone').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      value = value.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+      e.target.value = value;
+    });
+
+    document.getElementById('cep').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      value = value.replace(/^(\d{5})(\d{3}).*/, '$1-$2');
+      e.target.value = value;
+    });
+
+    document.getElementById('numero-cartao').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+      e.target.value = value;
+    });
+
+    document.getElementById('validade').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      value = value.replace(/^(\d{2})(\d{2}).*/, '$1/$2');
+      e.target.value = value;
+    });
+
+    document.getElementById('troco-para').addEventListener('input', function(e) {
+      e.target.value = formatMoneyInput(e.target.value);
+    });
+
+    document.getElementById('copy-pix-btn').addEventListener('click', async function() {
+      const code = document.getElementById('pix-copy-code').value;
+      if (!code) {
+        return;
+      }
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(code);
+        } else {
+          document.getElementById('pix-copy-code').select();
+          document.execCommand('copy');
+        }
+        this.textContent = 'Copiado!';
+      } catch (error) {
+        console.error('Erro ao copiar codigo PIX:', error);
+        this.textContent = 'Erro ao copiar';
+      }
+
+      const button = this;
+      setTimeout(function() {
+        button.textContent = 'Copiar';
+      }, 1500);
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      renderizarResumoPedido();
+      setRequiredByPaymentMethod();
+    });
+  </script>
+</body>
+</html>

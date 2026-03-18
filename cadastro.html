@@ -1,0 +1,306 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cadastre-se na Master Burguer - Crie sua conta para pedidos rapidos, e ofertas exclusivas.">
+  <meta name="keywords" content="cadastro, Master Burguer, conta, registro, criar conta">
+  <title>Cadastro - Master Burguer</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<script src="cart.js" defer></script>
+
+<body class="theme-spacex">
+  <nav class="spacex-nav" role="navigation" aria-label="Menu principal">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+      <img src="logo.png1.jpeg" alt="Master Burguer - Street Burgers" class="logo-img">
+      </a>
+      <div class="nav-links">
+        <a href="cardapio.html">CARDAPIO</a>
+        <a href="pedido.html">PEDIDO</a>
+        <a href="login.html">LOGIN</a>
+        <a href="cadastro.html">CADASTRO</a>
+      </div>
+      <button id="navCartBtn" class="nav-cart" aria-label="Abrir carrinho" onclick="toggleCart()">
+         <span class="cart-count">0</span>
+      </button>
+      <button class="nav-menu-toggle" aria-label="Menu mobile">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main role="main">
+    <div class="auth-container auth-page">
+      <div class="auth-card auth-card-modern">
+        <div class="auth-header">
+          <div class="auth-header-icon"></div>
+          <h2>Criar Conta</h2>
+          <p>Cadastre-se e aproveite pedidos mais rapidos e benefi­cios exclusivos.</p>
+          <div id="registerFeedback" class="form-status-message" aria-live="polite"></div>
+          <div class="register-info">
+            <p class="login-info-title">Ao se cadastrar voce ganha:</p>
+            <ul>
+              <li>10% de desconto no primeiro pedido</li>
+              <li>Pontos em cada compra</li>
+              <li>Notificações de promoções</li>
+              <li>Dados de pagamento salvos</li>
+              <li>Checkout mais rapido</li>
+              <li>Acompanhamento de pedidos</li>
+            </ul>
+          </div>
+        </div>
+
+        <form id="registerForm" action="/av2_iema/config.php" method="POST"> 
+            <div class="form-group">
+              <label for="nome-cadastro">Nome Completo *</label>
+              <input type="text" id="nome-cadastro" name="nome" required aria-describedby="nome-cadastro-error" placeholder="Seu nome completo">
+              <span id="nome-cadastro-error" class="error-message" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email-cadastro">E-mail *</label>
+            <input type="email" id="email-cadastro" name="email" required aria-describedby="email-cadastro-error" placeholder="seu@email.com">
+            <span id="email-cadastro-error" class="error-message" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="senha-cadastro">Senha *</label>
+            <div class="password-input">
+              <input type="password" id="senha-cadastro" name="senha" required aria-describedby="senha-cadastro-error" placeholder="MÃ­nimo 6 caracteres">
+              <button type="button" class="toggle-password" onclick="togglePassword('senha-cadastro')" aria-label="Mostrar/ocultar senha">
+                
+              </button>
+            </div>
+            <span id="senha-cadastro-error" class="error-message" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmar-senha">Confirmar Senha *</label>
+            <div class="password-input">
+              <input type="password" id="confirmar-senha" name="confirmar-senha" required aria-describedby="confirmar-senha-error" placeholder="Digite a senha novamente">
+              <button type="button" class="toggle-password" onclick="togglePassword('confirmar-senha')" aria-label="Mostrar/ocultar senha">
+                
+              </button>
+            </div>
+            <span id="confirmar-senha-error" class="error-message" aria-live="polite"></span>
+          </div>
+
+          <details class="form-details">
+            <summary>Adicionar informaçoes opcionais</summary>
+            <div class="form-group">
+              <label for="telefone-cadastro">Telefone</label>
+              <input type="tel" id="telefone-cadastro" name="telefone" aria-describedby="telefone-cadastro-error" placeholder="(11) 99999-9999">
+              <span id="telefone-cadastro-error" class="error-message" aria-live="polite"></span>
+            </div>
+
+          <div class="form-group">
+            <label for="endereco-cadastro">Endereço Completo</label>
+            <textarea id="endereco-cadastro" name="endereco" rows="3" placeholder="Rua, nÃºmero, bairro, cidade - CEP" aria-describedby="endereco-cadastro-error"></textarea>
+            <span id="endereco-cadastro-error" class="error-message" aria-live="polite"></span>
+          </div>
+          </details>
+
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="aceitar-termos" name="aceitar-termos" required>
+              <span class="checkmark"></span>
+              Aceito os <a href="#" aria-label="Termos de uso">termos de uso</a> e <a href="#" aria-label="Poli­tica de privacidade">poli­tica de privacidade</a> *
+            </label>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="receber-ofertas" name="receber-ofertas">
+              <span class="checkmark"></span>
+              Quero receber ofertas e novidades por e-mail
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+            <span class="btn-text">Criar Conta</span>
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Ja tem uma conta? <a href="login.html" aria-label="Fazer login">Faça login aqui</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer role="contentinfo">
+    <p>© 2026 Master Burguer ” Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    // MÃ¡scara para telefone
+    document.getElementById('telefone-cadastro').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      value = value.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+      e.target.value = value;
+    });
+
+    // ValidaÃ§Ã£o do formulÃ¡rio de cadastro
+    
+const registerForm = document.getElementById('registerForm');
+
+if (window.location.protocol === 'file:') {
+  registerForm.action = 'http://localhost/av2_iema/config.php';
+} else {
+  registerForm.action = window.location.origin + '/av2_iema/config.php';
+}
+
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+  if (!validarCadastro()) {
+    e.preventDefault();
+    return;
+  }
+
+  const submitBtn = document.getElementById('submitBtn');
+  const btnText = submitBtn.querySelector('.btn-text');
+  submitBtn.classList.add('btn-loading');
+  btnText.textContent = 'Criando conta...';
+  submitBtn.disabled = true;
+  // deixa o POST seguir para o PHP (config.php)
+});
+
+    (function mostrarFeedbackCadastro() {
+      const feedback = document.getElementById('registerFeedback');
+      const params = new URLSearchParams(window.location.search);
+      const erro = params.get('erro');
+
+      if (!erro) {
+        feedback.style.display = 'none';
+        return;
+      }
+
+      const mensagens = {
+        campos_obrigatorios: 'Preencha nome, e-mail e senha para concluir o cadastro.',
+        email_existente: 'Este e-mail ja esta cadastrado. Tente fazer login com ele.'
+      };
+
+      feedback.textContent = mensagens[erro] || 'NÃ£o foi possÃ­vel concluir o cadastro.';
+      feedback.style.display = 'block';
+    })();
+
+    function validarCadastro() {
+      let valido = true;
+      
+      // Limpar erros anteriores
+      document.querySelectorAll('.error-message').forEach(error => {
+        error.textContent = '';
+      });
+
+      const nome = document.getElementById('nome-cadastro').value;
+      const telefone = document.getElementById('telefone-cadastro').value;
+      const email = document.getElementById('email-cadastro').value;
+      const senha = document.getElementById('senha-cadastro').value;
+      const confirmarSenha = document.getElementById('confirmar-senha').value;
+      const aceitarTermos = document.getElementById('aceitar-termos').checked;
+
+      // Validar nome
+      if (!nome.trim()) {
+        mostrarErro('nome-cadastro', 'Nome Ã© obrigatÃ³rio');
+        valido = false;
+      } else if (nome.trim().length < 2) {
+        mostrarErro('nome-cadastro', 'Nome deve ter pelo menos 2 caracteres');
+        valido = false;
+      }
+
+      // Validar telefone (opcional agora, mas se preenchido deve ser vÃ¡lido)
+      if (telefone.trim() && telefone.length < 14) {
+        mostrarErro('telefone-cadastro', 'Telefone invÃ¡lido');
+        valido = false;
+      }
+
+      // Validar email
+      if (!email.trim()) {
+        mostrarErro('email-cadastro', 'E-mail Ã© obrigatÃ³rio');
+        valido = false;
+      } else if (!validarEmail(email)) {
+        mostrarErro('email-cadastro', 'E-mail invÃ¡lido');
+        valido = false;
+      }
+
+      // Validar senha
+      if (!senha.trim()) {
+        mostrarErro('senha-cadastro', 'Senha Ã© obrigatÃ³ria');
+        valido = false;
+      } else if (senha.length < 6) {
+        mostrarErro('senha-cadastro', 'Senha deve ter pelo menos 6 caracteres');
+        valido = false;
+      }
+
+      // Validar confirmaÃ§Ã£o de senha
+      if (!confirmarSenha.trim()) {
+        mostrarErro('confirmar-senha', 'ConfirmaÃ§Ã£o de senha Ã© obrigatÃ³ria');
+        valido = false;
+      } else if (senha !== confirmarSenha) {
+        mostrarErro('confirmar-senha', 'Senhas nÃ£o coincidem');
+        valido = false;
+      }
+
+      // Validar termos
+      if (!aceitarTermos) {
+        alert('âŒ VocÃª deve aceitar os termos de uso para continuar');
+        valido = false;
+      }
+
+      return valido;
+    }
+
+    function mostrarErro(campo, mensagem) {
+      const errorElement = document.getElementById(campo + '-error');
+      errorElement.textContent = mensagem;
+    }
+
+    function validarEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function togglePassword(inputId) {
+      const input = document.getElementById(inputId);
+      const button = input.nextElementSibling;
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        button.textContent = 'ðŸ™ˆ';
+      } else {
+        input.type = 'password';
+        button.textContent = 'ðŸ‘ï¸';
+      }
+    }
+  </script>
+
+  <!-- Carrinho Flutuante -->
+  <div id="cartFloat" class="cart-float cart-float-panel cart-float-bottom" aria-hidden="true">
+    <div class="cart-header">
+      <h3>ðŸ›’ Carrinho</h3>
+      <span class="cart-summary-count">0 itens</span>
+      <button type="button" class="cart-close" onclick="toggleCart()" aria-label="Fechar carrinho">âœ•</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total cart-total-row">
+        <strong>Total</strong>
+        <span>R$ <span class="cart-total-value" id="cartTotal">0,00</span></span>
+      </div>
+      <button type="button" class="cart-btn-checkout" onclick="goToCheckout()">Finalizar Pedido</button>
+      <button type="button" class="cart-btn-continue" onclick="toggleCart()">Continuar Comprando</button>
+      <button type="button" class="cart-btn-clear" onclick="clearCart()">Limpar Carrinho</button>
+    </div>
+  </div>
+
+</body>
+</html>
+
+
+
+

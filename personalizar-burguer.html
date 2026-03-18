@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personalizar Hambúrguer - Master Burguer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-spacex">
+  <nav class="spacex-nav" role="navigation" aria-label="Menu principal">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="logo.png1.jpeg" alt="Master Burguer" class="logo-img">
+      </a>
+      <div class="nav-links">
+        <a href="cardapio.html">CARDÁPIO</a>
+        <a href="pedido.html">PEDIDO</a>
+        <a href="login.html">LOGIN</a>
+        <a href="cadastro.html">CADASTRO</a>
+      </div>
+      <button id="navCartBtn" class="nav-cart" aria-label="Abrir carrinho" onclick="toggleCart()">
+        🧺 <span class="cart-count">0</span>
+      </button>
+      <button class="nav-menu-toggle" aria-label="Menu mobile">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main role="main" class="personalizar-main">
+    <div class="personalizar-container">
+      <a href="cardapio.html" class="personalizar-back">← Voltar ao cardápio</a>
+
+      <header class="personalizar-header">
+        <h1>🍔 Personalize seu hambúrguer</h1>
+        <p>Escolha os adicionais e monte do seu jeito.</p>
+      </header>
+
+      <div class="personalizar-card" id="personalizarCard">
+        <div class="personalizar-product">
+          <div class="personalizar-product-image">
+            <img id="burgerImage" src="" alt="" loading="lazy">
+          </div>
+          <div class="personalizar-product-info">
+            <h2 id="burgerName">Carregando...</h2>
+            <p id="burgerDescription" class="personalizar-burger-desc"></p>
+            <p class="personalizar-base-price">Preço base: R$ <span id="basePrice">0,00</span></p>
+          </div>
+        </div>
+
+        <section class="personalizar-section" aria-labelledby="adicionais-title">
+          <h3 id="adicionais-title" class="personalizar-section-title">Adicionais (opcional)</h3>
+          <p class="personalizar-section-desc">Escolha quantos quiser. O valor será somado ao hambúrguer.</p>
+          <div class="personalizar-addons" id="addonsContainer"></div>
+        </section>
+
+        <div class="personalizar-summary">
+          <p class="personalizar-selected" id="selectedSummary">Nenhum adicional selecionado.</p>
+          <div class="personalizar-total-row">
+            <strong>Total</strong>
+            <span class="personalizar-total-value">R$ <span id="totalPrice">0,00</span></span>
+          </div>
+          <button type="button" class="btn personalizar-btn-add" id="btnAddToCart">Adicionar ao Carrinho</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="cartFloat" class="cart-float cart-float-panel cart-float-bottom" aria-hidden="true">
+    <div class="cart-header">
+      <span class="cart-summary-count">0 itens</span>
+      <h3>🛒 Carrinho</h3>
+      <button class="cart-close" onclick="toggleCart()" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total cart-total-row">
+        <strong>Total</strong>
+        <span>R$ <span class="cart-total-value" id="cartTotal">0,00</span></span>
+      </div>
+      <button class="cart-btn-checkout" onclick="goToCheckout()">Finalizar Pedido</button>
+      <button class="cart-btn-continue" onclick="toggleCart()">Continuar Comprando</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const BURGER_IMAGES = {
+        "lahamburguesa-classico": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=90",
+        "lahamburguesa-bacon": "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=90",
+        "lahamburguesa-veggie": "https://images.unsplash.com/photo-1520072959219-c595dc870360?auto=format&fit=crop&w=800&q=90",
+        "lahamburguesa-picante": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=90"
+      };
+
+      const BURGER_DESCRIPTIONS = {
+        "lahamburguesa-classico": "Pão artesanal, carne suculenta, queijo derretido, alface fresca, tomate e molho especial da casa.",
+        "lahamburguesa-bacon": "Carne dupla, queijo cheddar, bacon crocante, cebola caramelizada e molho barbecue.",
+        "lahamburguesa-veggie": "Hambúrguer vegetal artesanal, queijo branco, alface, tomate e molho vegano especial.",
+        "lahamburguesa-picante": "Hambúrguer com pimenta vermelha, jalapeño, queijo pepper jack e molho sriracha."
+      };
+
+      const ADDONS = [
+        { id: "extra-cheddar", name: "Cheddar", price: 4 },
+        { id: "extra-bacon", name: "Bacon", price: 5 },
+        { id: "extra-catupiry", name: "Catupiry", price: 4.5 },
+        { id: "extra-queijo-prato", name: "Queijo Prato", price: 3.5 },
+        { id: "extra-onion", name: "Cebola Crispy", price: 3 },
+        { id: "extra-cebola-caramel", name: "Cebola Caramelizada", price: 3.5 },
+        { id: "extra-egg", name: "Ovo", price: 3 },
+        { id: "extra-ovo-duplo", name: "Dois Ovos", price: 5 },
+        { id: "extra-jalapeño", name: "Jalapeño", price: 3 },
+        { id: "extra-batata-palha", name: "Batata Palha", price: 2.5 },
+        { id: "extra-alface", name: "Alface Extra", price: 1.5 },
+        { id: "extra-tomate", name: "Tomate Extra", price: 2 },
+        { id: "extra-pickles", name: "Pickles", price: 2 }
+      ];
+
+      function getParams() {
+        const params = new URLSearchParams(window.location.search);
+        return {
+          id: params.get("id") || "",
+          nome: params.get("nome") || "Hambúrguer",
+          preco: Number(params.get("preco")) || 0
+        };
+      }
+
+      function formatMoney(v) {
+        return Number(v || 0).toFixed(2).replace(".", ",");
+      }
+
+      function renderAddons() {
+        const container = document.getElementById("addonsContainer");
+        container.innerHTML = "";
+
+        ADDONS.forEach(function (addon) {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "addon-chip";
+          chip.dataset.addonId = addon.id;
+          chip.dataset.addonName = addon.name;
+          chip.dataset.addonPrice = addon.price;
+          chip.innerHTML = '<span class="addon-chip-name">' + addon.name + '</span><span class="addon-chip-price">+R$ ' + formatMoney(addon.price) + "</span>";
+          chip.addEventListener("click", function () {
+            chip.classList.toggle("is-selected");
+            updateSummary();
+          });
+          container.appendChild(chip);
+        });
+      }
+
+      function getSelectedAddons() {
+        return Array.from(document.querySelectorAll(".addon-chip.is-selected")).map(function (el) {
+          return {
+            id: el.dataset.addonId,
+            name: el.dataset.addonName,
+            price: Number(el.dataset.addonPrice || 0)
+          };
+        });
+      }
+
+      function updateSummary() {
+        const basePrice = Number(document.getElementById("basePrice").dataset.value || 0);
+        const addons = getSelectedAddons();
+        const extrasTotal = addons.reduce(function (s, a) { return s + a.price; }, 0);
+        const total = basePrice + extrasTotal;
+        const names = addons.map(function (a) { return a.name; });
+
+        document.getElementById("selectedSummary").textContent = names.length
+          ? "Adicionais: " + names.join(", ") + " (+R$ " + formatMoney(extrasTotal) + ")"
+          : "Nenhum adicional selecionado.";
+        document.getElementById("totalPrice").textContent = formatMoney(total);
+      }
+
+      function init() {
+        const { id, nome, preco } = getParams();
+
+        if (!id || !nome || preco <= 0) {
+          document.getElementById("personalizarCard").innerHTML = '<div class="personalizar-error"><p>Produto não encontrado.</p><a href="cardapio.html" class="btn">Voltar ao cardápio</a></div>';
+          return;
+        }
+
+        document.getElementById("burgerName").textContent = nome;
+        document.getElementById("basePrice").textContent = formatMoney(preco);
+        document.getElementById("basePrice").dataset.value = preco;
+
+        const descEl = document.getElementById("burgerDescription");
+        if (descEl) {
+          descEl.textContent = BURGER_DESCRIPTIONS[id] || "";
+          descEl.style.display = BURGER_DESCRIPTIONS[id] ? "" : "none";
+        }
+
+        const img = document.getElementById("burgerImage");
+        img.src = BURGER_IMAGES[id] || "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=90";
+        img.alt = nome;
+
+        renderAddons();
+        updateSummary();
+
+        document.getElementById("btnAddToCart").addEventListener("click", function () {
+          const basePrice = Number(document.getElementById("basePrice").dataset.value || 0);
+          const addons = getSelectedAddons();
+          const extrasTotal = addons.reduce(function (s, a) { return s + a.price; }, 0);
+          const finalPrice = basePrice + extrasTotal;
+          const addonNames = addons.map(function (a) { return a.name; });
+          const addonIds = addons.map(function (a) { return a.id; });
+          const finalName = addonNames.length ? nome + " + " + addonNames.join(", ") : nome;
+          const finalId = addonIds.length ? id + "--" + addonIds.join("-") : id;
+
+          if (typeof addToCart === "function") {
+            addToCart(finalId, finalName, finalPrice);
+            if (typeof showNotification === "function") {
+              showNotification(finalName + " adicionado ao carrinho.");
+            }
+            window.location.href = "cardapio.html";
+          } else {
+            alert(finalName + " - R$ " + formatMoney(finalPrice));
+          }
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+  <script src="cart.js" defer></script>
+</body>
+</html>

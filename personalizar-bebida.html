@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escolher sabor do refrigerante - Master Burguer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-spacex">
+  <nav class="spacex-nav" role="navigation" aria-label="Menu principal">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="logo.png1.jpeg" alt="Master Burguer" class="logo-img">
+      </a>
+      <div class="nav-links">
+        <a href="cardapio.html">CARDÁPIO</a>
+        <a href="pedido.html">PEDIDO</a>
+        <a href="login.html">LOGIN</a>
+        <a href="cadastro.html">CADASTRO</a>
+      </div>
+      <button id="navCartBtn" class="nav-cart" aria-label="Abrir carrinho" onclick="toggleCart()">
+        🧺 <span class="cart-count">0</span>
+      </button>
+      <button class="nav-menu-toggle" aria-label="Menu mobile">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main role="main" class="personalizar-main">
+    <div class="personalizar-container">
+      <a href="cardapio.html" class="personalizar-back">← Voltar ao cardápio</a>
+
+      <header class="personalizar-header">
+        <h1>🥤 Escolha o sabor do refrigerante</h1>
+        <p>Selecione o refrigerante de 350ml e adicione ao carrinho.</p>
+      </header>
+
+      <div class="personalizar-card personalizar-card-bebidas">
+        <div class="personalizar-bebidas-grid personalizar-bebidas-sem-imagem" id="bebidasGrid">
+          <article class="personalizar-bebida-item personalizar-bebida-item-sem-img" data-id="coca" data-nome="Coca-Cola" data-preco="6">
+            <div class="personalizar-bebida-info">
+              <h3>Coca-Cola</h3>
+              <p>Refrigerante clássico - 350ml</p>
+              <p class="personalizar-bebida-price">R$ 6,00</p>
+              <button type="button" class="btn personalizar-btn-add" data-id="coca" data-nome="Coca-Cola" data-preco="6">Adicionar ao Carrinho</button>
+            </div>
+          </article>
+
+          <article class="personalizar-bebida-item personalizar-bebida-item-sem-img" data-id="pepsi" data-nome="Pepsi" data-preco="6">
+            <div class="personalizar-bebida-info">
+              <h3>Pepsi</h3>
+              <p>Refrigerante - 350ml</p>
+              <p class="personalizar-bebida-price">R$ 6,00</p>
+              <button type="button" class="btn personalizar-btn-add" data-id="pepsi" data-nome="Pepsi" data-preco="6">Adicionar ao Carrinho</button>
+            </div>
+          </article>
+
+          <article class="personalizar-bebida-item personalizar-bebida-item-sem-img" data-id="guarana" data-nome="Guaraná" data-preco="6.5">
+            <div class="personalizar-bebida-info">
+              <h3>Guaraná</h3>
+              <p>Refrigerante - 350ml</p>
+              <p class="personalizar-bebida-price">R$ 6,50</p>
+              <button type="button" class="btn personalizar-btn-add" data-id="guarana" data-nome="Guaraná" data-preco="6.5">Adicionar ao Carrinho</button>
+            </div>
+          </article>
+
+          <article class="personalizar-bebida-item personalizar-bebida-item-sem-img" data-id="fanta" data-nome="Fanta Laranja" data-preco="6">
+            <div class="personalizar-bebida-info">
+              <h3>Fanta Laranja</h3>
+              <p>Refrigerante sabor laranja - 350ml</p>
+              <p class="personalizar-bebida-price">R$ 6,00</p>
+              <button type="button" class="btn personalizar-btn-add" data-id="fanta" data-nome="Fanta Laranja" data-preco="6">Adicionar ao Carrinho</button>
+            </div>
+          </article>
+
+          <article class="personalizar-bebida-item personalizar-bebida-item-sem-img" data-id="sprite" data-nome="Sprite" data-preco="6">
+            <div class="personalizar-bebida-info">
+              <h3>Sprite</h3>
+              <p>Refrigerante limão-lima - 350ml</p>
+              <p class="personalizar-bebida-price">R$ 6,00</p>
+              <button type="button" class="btn personalizar-btn-add" data-id="sprite" data-nome="Sprite" data-preco="6">Adicionar ao Carrinho</button>
+            </div>
+          </article>
+
+          <article class="personalizar-bebida-item personalizar-bebida-item-sem-img" data-id="schweppes" data-nome="Schweppes Citrus" data-preco="6.5">
+            <div class="personalizar-bebida-info">
+              <h3>Schweppes Citrus</h3>
+              <p>Refrigerante tônico citrus - 350ml</p>
+              <p class="personalizar-bebida-price">R$ 6,50</p>
+              <button type="button" class="btn personalizar-btn-add" data-id="schweppes" data-nome="Schweppes Citrus" data-preco="6.5">Adicionar ao Carrinho</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="cartFloat" class="cart-float cart-float-panel cart-float-bottom" aria-hidden="true">
+    <div class="cart-header">
+      <span class="cart-summary-count">0 itens</span>
+      <h3>🛒 Carrinho</h3>
+      <button class="cart-close" onclick="toggleCart()" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total cart-total-row">
+        <strong>Total</strong>
+        <span>R$ <span class="cart-total-value" id="cartTotal">0,00</span></span>
+      </div>
+      <button class="cart-btn-checkout" onclick="goToCheckout()">Finalizar Pedido</button>
+      <button class="cart-btn-continue" onclick="toggleCart()">Continuar Comprando</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".personalizar-btn-add[data-id]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.dataset.id;
+            const nome = btn.dataset.nome;
+            const preco = Number(btn.dataset.preco || 0);
+
+            if (typeof addToCart === "function") {
+              addToCart(id, nome, preco);
+              if (typeof showNotification === "function") {
+                showNotification(nome + " adicionado ao carrinho.");
+              }
+              window.location.href = "cardapio.html";
+            } else {
+              alert(nome + " - R$ " + preco.toFixed(2).replace(".", ","));
+            }
+          });
+        });
+      });
+    })();
+  </script>
+  <script src="cart.js" defer></script>
+</body>
+</html>

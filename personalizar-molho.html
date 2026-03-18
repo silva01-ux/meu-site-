@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escolher molhos - Master Burguer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-spacex">
+  <nav class="spacex-nav" role="navigation" aria-label="Menu principal">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="logo.png1.jpeg" alt="Master Burguer" class="logo-img">
+      </a>
+      <div class="nav-links">
+        <a href="cardapio.html">CARDÁPIO</a>
+        <a href="pedido.html">PEDIDO</a>
+        <a href="login.html">LOGIN</a>
+        <a href="cadastro.html">CADASTRO</a>
+      </div>
+      <button id="navCartBtn" class="nav-cart" aria-label="Abrir carrinho" onclick="toggleCart()">
+        🧺 <span class="cart-count">0</span>
+      </button>
+      <button class="nav-menu-toggle" aria-label="Menu mobile">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main role="main" class="personalizar-main">
+    <div class="personalizar-container">
+      <a href="cardapio.html" class="personalizar-back">← Voltar ao cardápio</a>
+
+      <header class="personalizar-header">
+        <h1>🍯 Escolha seus molhos</h1>
+        <p>Selecione um ou mais molhos (100ml cada) e adicione ao carrinho.</p>
+      </header>
+
+      <div class="personalizar-card personalizar-card-molhos personalizar-card-molhos-sem-img">
+        <div class="personalizar-molhos-grid" id="molhosGrid">
+          <article class="personalizar-molho-item personalizar-molho-item-sem-img">
+            <div class="personalizar-molho-info">
+              <h3>Molho Especial da Casa</h3>
+              <p>Molho exclusivo - 100ml</p>
+              <p class="personalizar-molho-price">R$ 4,00</p>
+              <label class="personalizar-molho-check">
+                <input type="checkbox" name="molho" value="molho-especial" data-nome="Molho Especial da Casa" data-preco="4">
+                <span>Selecionar</span>
+              </label>
+            </div>
+          </article>
+
+          <article class="personalizar-molho-item personalizar-molho-item-sem-img">
+            <div class="personalizar-molho-info">
+              <h3>Molho Barbecue</h3>
+              <p>Molho barbecue premium - 100ml</p>
+              <p class="personalizar-molho-price">R$ 3,50</p>
+              <label class="personalizar-molho-check">
+                <input type="checkbox" name="molho" value="molho-barbecue" data-nome="Molho Barbecue" data-preco="3.5">
+                <span>Selecionar</span>
+              </label>
+            </div>
+          </article>
+
+          <article class="personalizar-molho-item personalizar-molho-item-sem-img">
+            <div class="personalizar-molho-info">
+              <h3>Ketchup</h3>
+              <p>Ketchup tradicional - 100ml</p>
+              <p class="personalizar-molho-price">R$ 2,50</p>
+              <label class="personalizar-molho-check">
+                <input type="checkbox" name="molho" value="molho-ketchup" data-nome="Ketchup" data-preco="2.5">
+                <span>Selecionar</span>
+              </label>
+            </div>
+          </article>
+
+          <article class="personalizar-molho-item personalizar-molho-item-sem-img">
+            <div class="personalizar-molho-info">
+              <h3>Mostarda</h3>
+              <p>Mostarda amarela - 100ml</p>
+              <p class="personalizar-molho-price">R$ 2,50</p>
+              <label class="personalizar-molho-check">
+                <input type="checkbox" name="molho" value="molho-mostarda" data-nome="Mostarda" data-preco="2.5">
+                <span>Selecionar</span>
+              </label>
+            </div>
+          </article>
+
+          <article class="personalizar-molho-item personalizar-molho-item-sem-img">
+            <div class="personalizar-molho-info">
+              <h3>Maionese</h3>
+              <p>Maionese cremosa - 100ml</p>
+              <p class="personalizar-molho-price">R$ 3,00</p>
+              <label class="personalizar-molho-check">
+                <input type="checkbox" name="molho" value="molho-maionese" data-nome="Maionese" data-preco="3">
+                <span>Selecionar</span>
+              </label>
+            </div>
+          </article>
+
+          <article class="personalizar-molho-item personalizar-molho-item-sem-img">
+            <div class="personalizar-molho-info">
+              <h3>Sriracha</h3>
+              <p>Molho picante - 100ml</p>
+              <p class="personalizar-molho-price">R$ 4,00</p>
+              <label class="personalizar-molho-check">
+                <input type="checkbox" name="molho" value="molho-sriracha" data-nome="Sriracha" data-preco="4">
+                <span>Selecionar</span>
+              </label>
+            </div>
+          </article>
+
+          <article class="personalizar-molho-item personalizar-molho-item-sem-img">
+            <div class="personalizar-molho-info">
+              <h3>Molho Ranch</h3>
+              <p>Molho ranch cremoso - 100ml</p>
+              <p class="personalizar-molho-price">R$ 3,50</p>
+              <label class="personalizar-molho-check">
+                <input type="checkbox" name="molho" value="molho-ranch" data-nome="Molho Ranch" data-preco="3.5">
+                <span>Selecionar</span>
+              </label>
+            </div>
+          </article>
+        </div>
+
+        <div class="personalizar-molhos-summary">
+          <p class="personalizar-selected" id="molhosSelectedSummary">Nenhum molho selecionado.</p>
+          <div class="personalizar-total-row">
+            <strong>Total</strong>
+            <span class="personalizar-total-value">R$ <span id="molhosTotalPrice">0,00</span></span>
+          </div>
+          <button type="button" class="btn personalizar-btn-add" id="btnAddMolhos">Adicionar selecionados ao Carrinho</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="cartFloat" class="cart-float cart-float-panel cart-float-bottom" aria-hidden="true">
+    <div class="cart-header">
+      <span class="cart-summary-count">0 itens</span>
+      <h3>🛒 Carrinho</h3>
+      <button class="cart-close" onclick="toggleCart()" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total cart-total-row">
+        <strong>Total</strong>
+        <span>R$ <span class="cart-total-value" id="cartTotal">0,00</span></span>
+      </div>
+      <button class="cart-btn-checkout" onclick="goToCheckout()">Finalizar Pedido</button>
+      <button class="cart-btn-continue" onclick="toggleCart()">Continuar Comprando</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function formatMoney(v) {
+        return Number(v || 0).toFixed(2).replace(".", ",");
+      }
+
+      function getSelectedMolhos() {
+        return Array.from(document.querySelectorAll('input[name="molho"]:checked')).map(function (cb) {
+          return {
+            id: cb.value,
+            name: cb.dataset.nome || cb.value,
+            price: Number(cb.dataset.preco || 0)
+          };
+        });
+      }
+
+      function updateMolhosSummary() {
+        const selected = getSelectedMolhos();
+        const total = selected.reduce(function (s, m) { return s + m.price; }, 0);
+        const names = selected.map(function (m) { return m.name; });
+
+        document.getElementById("molhosSelectedSummary").textContent = names.length
+          ? names.length + " molho(s): " + names.join(", ") + " — R$ " + formatMoney(total)
+          : "Nenhum molho selecionado.";
+        document.getElementById("molhosTotalPrice").textContent = formatMoney(total);
+        document.getElementById("btnAddMolhos").disabled = selected.length === 0;
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll('input[name="molho"]').forEach(function (cb) {
+          cb.addEventListener("change", updateMolhosSummary);
+        });
+
+        const destaque = new URLSearchParams(window.location.search).get("destaque");
+        if (destaque) {
+          const input = document.querySelector('input[name="molho"][value="' + destaque + '"]');
+          if (input) {
+            input.checked = true;
+            updateMolhosSummary();
+          }
+        } else {
+          updateMolhosSummary();
+        }
+
+        document.getElementById("btnAddMolhos").addEventListener("click", function () {
+          const selected = getSelectedMolhos();
+          if (selected.length === 0) {
+            if (typeof showNotification === "function") {
+              showNotification("Selecione pelo menos um molho.");
+            } else {
+              alert("Selecione pelo menos um molho.");
+            }
+            return;
+          }
+
+          if (typeof addToCart === "function") {
+            selected.forEach(function (m) {
+              addToCart(m.id, m.name, m.price);
+            });
+            if (typeof showNotification === "function") {
+              showNotification(selected.length + " molho(s) adicionado(s) ao carrinho.");
+            }
+            window.location.href = "cardapio.html";
+          } else {
+            alert(selected.map(function (m) { return m.name + " R$ " + formatMoney(m.price); }).join("\n"));
+          }
+        });
+      });
+    })();
+  </script>
+  <script src="cart.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Acompanhe seu pedido Master Burguer em tempo real.">
+  <title>Rastreamento de Pedido - Master Burguer</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="cart.js" defer></script>
+</head>
+<body class="theme-spacex">
+  <nav class="spacex-nav" role="navigation" aria-label="Menu principal">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="logo.png1.jpeg" alt="Master Burguer - Street Burgers" class="logo-img">
+      </a>
+      <div class="nav-links">
+        <a href="cardapio.html">CARDÁPIO</a>
+        <a href="pedido.html">PEDIDO</a>
+        <a href="login.html">LOGIN</a>
+        <a href="cadastro.html">CADASTRO</a>
+      </div>
+      <button id="navCartBtn" class="nav-cart" aria-label="Abrir carrinho" onclick="toggleCart()">
+        🧺 <span class="cart-count">0</span>
+      </button>
+      <button class="nav-menu-toggle" aria-label="Menu mobile">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main role="main" class="pedido-main">
+    <div class="pedido-container">
+      <div class="pedido-header">
+        <h1 class="pedido-title">Acompanhe seu pedido</h1>
+        <p class="pedido-subtitle">Rastreamento em tempo real — Master Burguer</p>
+      </div>
+
+      <div class="order-status-card" role="region" aria-label="Status do pedido">
+        <div class="order-header">
+          <div class="order-number">
+            <span class="order-label">Pedido</span>
+            <span class="order-id" id="orderId">MB-0000</span>
+          </div>
+          <div class="order-time">
+            <span class="time-icon">⏱</span>
+            <span id="orderTime">Agora</span>
+          </div>
+        </div>
+
+        <div class="status-timeline">
+          <div class="timeline-item active" id="timeline-1">
+            <div class="timeline-marker"><div class="marker-inner"></div></div>
+            <div class="timeline-content">
+              <h3>Pedido confirmado</h3>
+              <p>Seu pedido foi recebido.</p>
+              <span class="timeline-time">Agora</span>
+            </div>
+          </div>
+
+          <div class="timeline-item" id="timeline-2">
+            <div class="timeline-marker"><div class="marker-inner"></div></div>
+            <div class="timeline-content">
+              <h3>Em preparação</h3>
+              <p>Estamos preparando seu pedido.</p>
+              <span class="timeline-time">Em breve</span>
+            </div>
+          </div>
+
+          <div class="timeline-item" id="timeline-3">
+            <div class="timeline-marker"><div class="marker-inner"></div></div>
+            <div class="timeline-content">
+              <h3>Saiu para entrega</h3>
+              <p>Seu pedido está a caminho.</p>
+              <span class="timeline-time">Em breve</span>
+            </div>
+          </div>
+
+          <div class="timeline-item" id="timeline-4">
+            <div class="timeline-marker"><div class="marker-inner"></div></div>
+            <div class="timeline-content">
+              <h3>Entregue</h3>
+              <p>Pedido entregue com sucesso.</p>
+              <span class="timeline-time">Em breve</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-details-card">
+        <h2 class="details-title">Detalhes do pedido</h2>
+        <div class="order-items" id="orderItems"></div>
+        <div class="order-summary">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotal">R$ 0,00</span>
+          </div>
+          <div class="summary-row">
+            <span>Taxa de entrega</span>
+            <span id="deliveryFee">R$ 5,00</span>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <span id="orderTotal">R$ 0,00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="delivery-info-card">
+        <h2 class="delivery-title">Informações de entrega</h2>
+        <div class="delivery-details">
+          <div class="delivery-item">
+            <span class="delivery-icon">📍</span>
+            <div class="delivery-text">
+              <strong>Endereço</strong>
+              <p id="deliveryAddress">Carregando endereço...</p>
+            </div>
+          </div>
+          <div class="delivery-item">
+            <span class="delivery-icon">🏍</span>
+            <div class="delivery-text">
+              <strong>Entregador</strong>
+              <p id="deliveryPerson">Aguardando atribuição...</p>
+            </div>
+          </div>
+          <div class="delivery-item">
+            <span class="delivery-icon">📞</span>
+            <div class="delivery-text">
+              <strong>Contato</strong>
+              <p id="deliveryContact">(11) 99999-9999</p>
+            </div>
+          </div>
+        </div>
+        <div class="delivery-map" id="deliveryMap">
+          <div class="map-placeholder">
+            <span class="map-icon">🗺</span>
+            <p>Mapa de rastreamento</p>
+            <small>Localização atualizada conforme o pedido avança</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-actions">
+        <button type="button" class="btn btn-secondary" onclick="refreshOrder()" aria-label="Atualizar status">Atualizar status</button>
+        <button type="button" class="btn btn-primary" onclick="contactSupport()" aria-label="Falar com suporte">Falar com suporte</button>
+      </div>
+
+      <div class="status-message" id="statusMessage" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer class="spacex-footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="cardapio.html">CARDÁPIO</a>
+        <a href="pedido.html">PEDIDO</a>
+        <a href="login.html">LOGIN</a>
+        <a href="cadastro.html">CADASTRO</a>
+      </div>
+      <p class="footer-copyright">&copy; 2025 MASTER BURGUER. TODOS OS DIREITOS RESERVADOS.</p>
+    </div>
+  </footer>
+
+  <div id="cartFloat" class="cart-float cart-float-panel cart-float-bottom" aria-hidden="true">
+    <div class="cart-header">
+      <h3>🛒 Carrinho</h3>
+      <span class="cart-summary-count">0 itens</span>
+      <button type="button" class="cart-close" onclick="toggleCart()" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total cart-total-row">
+        <strong>Total</strong>
+        <span>R$ <span class="cart-total-value" id="cartTotal">0,00</span></span>
+      </div>
+      <button type="button" class="cart-btn-checkout" onclick="goToCheckout()">Finalizar Pedido</button>
+      <button type="button" class="cart-btn-continue" onclick="toggleCart()">Continuar Comprando</button>
+      <button type="button" class="cart-btn-clear" onclick="clearCart()">Limpar Carrinho</button>
+    </div>
+  </div>
+
+  <script>
+    const ORDER_STORAGE_KEY = 'masterBurguerOrder';
+    const CART_STORAGE_KEY = 'masterBurguerCart';
+    const DELIVERY_FEE = 5;
+
+    let currentState = 1;
+    let orderData = null;
+
+    function formatCurrency(value) {
+      return Number(value || 0).toFixed(2).replace('.', ',');
+    }
+
+    function readStoredCart() {
+      try {
+        const storedCart = localStorage.getItem(CART_STORAGE_KEY);
+        const parsedCart = storedCart ? JSON.parse(storedCart) : [];
+        return Array.isArray(parsedCart) ? parsedCart : [];
+      } catch (error) {
+        console.error('Erro ao ler carrinho salvo:', error);
+        return [];
+      }
+    }
+
+    function createOrderFromCart(cartItems) {
+      const items = cartItems.map(function(item) {
+        return {
+          id: item.id,
+          name: item.name,
+          quantity: Number(item.qty || 0),
+          price: Number(item.price || 0)
+        };
+      });
+
+      const subtotal = items.reduce(function(total, item) {
+        return total + (item.price * item.quantity);
+      }, 0);
+
+      return {
+        id: 'MB-' + Date.now(),
+        timestamp: new Date().toISOString(),
+        status: 1,
+        items: items,
+        subtotal: subtotal,
+        deliveryFee: DELIVERY_FEE,
+        total: subtotal + DELIVERY_FEE,
+        address: 'Endereço ainda não informado'
+      };
+    }
+
+    function loadOrderData() {
+      try {
+        const savedOrder = localStorage.getItem(ORDER_STORAGE_KEY);
+
+        if (savedOrder) {
+          orderData = JSON.parse(savedOrder);
+        } else {
+          const cartItems = readStoredCart();
+          orderData = cartItems.length ? createOrderFromCart(cartItems) : createOrderFromCart([]);
+          localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orderData));
+        }
+
+        currentState = orderData.status || 1;
+        displayOrderData();
+        updateTimeline();
+        startAutoUpdate();
+      } catch (error) {
+        console.error('Erro ao carregar pedido:', error);
+      }
+    }
+
+    function displayOrderData() {
+      if (!orderData) {
+        return;
+      }
+
+      document.getElementById('orderId').textContent = orderData.id;
+
+      const itemsContainer = document.getElementById('orderItems');
+      itemsContainer.innerHTML = '';
+
+      if (!orderData.items.length) {
+        itemsContainer.innerHTML = '<div class="order-item order-item-empty"><div class="item-info"><span class="item-name">Nenhum item no pedido</span><span class="item-quantity">Volte ao cardápio para adicionar produtos</span></div><span class="item-price">R$ 0,00</span></div>';
+      } else {
+        orderData.items.forEach(function(item) {
+          const itemElement = document.createElement('div');
+          itemElement.className = 'order-item';
+          itemElement.innerHTML = '<div class="item-info"><span class="item-name">' + item.name + '</span><span class="item-quantity">x' + item.quantity + '</span></div><span class="item-price">R$ ' + formatCurrency(item.price * item.quantity) + '</span>';
+          itemsContainer.appendChild(itemElement);
+        });
+      }
+
+      document.getElementById('subtotal').textContent = 'R$ ' + formatCurrency(orderData.subtotal);
+      document.getElementById('deliveryFee').textContent = 'R$ ' + formatCurrency(orderData.deliveryFee);
+      document.getElementById('orderTotal').textContent = 'R$ ' + formatCurrency(orderData.total);
+      document.getElementById('deliveryAddress').textContent = orderData.address || 'Endereço ainda não informado';
+
+      updateOrderTime();
+    }
+
+    function updateOrderTime() {
+      if (!orderData || !orderData.timestamp) {
+        return;
+      }
+
+      const orderDate = new Date(orderData.timestamp);
+      const now = new Date();
+      const diffMinutes = Math.floor((now - orderDate) / 60000);
+      let timeText = 'Agora';
+
+      if (diffMinutes === 1) {
+        timeText = 'Ha 1 minuto';
+      } else if (diffMinutes > 1 && diffMinutes < 60) {
+        timeText = 'Ha ' + diffMinutes + ' minutos';
+      } else if (diffMinutes >= 60) {
+        const hours = Math.floor(diffMinutes / 60);
+        timeText = 'Ha ' + hours + (hours === 1 ? ' hora' : ' horas');
+      }
+
+      document.getElementById('orderTime').textContent = timeText;
+    }
+
+    function updateTimeline() {
+      for (let i = 1; i <= 4; i += 1) {
+        const timelineItem = document.getElementById('timeline-' + i);
+
+        if (i < currentState) {
+          timelineItem.classList.add('completed');
+          timelineItem.classList.remove('active');
+        } else if (i === currentState) {
+          timelineItem.classList.add('active');
+          timelineItem.classList.remove('completed');
+        } else {
+          timelineItem.classList.remove('active', 'completed');
+        }
+      }
+
+      document.getElementById('deliveryPerson').textContent = currentState >= 3 ? 'João Silva — Em rota' : 'Aguardando atribuição...';
+    }
+
+    function refreshOrder() {
+      const messageDiv = document.getElementById('statusMessage');
+      messageDiv.innerHTML = '<div class="loading-message">Atualizando status do pedido...</div>';
+
+      setTimeout(function() {
+        if (currentState < 4) {
+          currentState += 1;
+          orderData.status = currentState;
+          localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orderData));
+          updateTimeline();
+          messageDiv.innerHTML = '<div class="success-message">Status atualizado com sucesso.</div>';
+        } else {
+          messageDiv.innerHTML = '<div class="info-message">Pedido ja foi entregue.</div>';
+        }
+
+        setTimeout(function() {
+          messageDiv.innerHTML = '';
+        }, 3000);
+      }, 900);
+    }
+
+    function contactSupport() {
+      const phone = '11999999999';
+      const message = encodeURIComponent('Ola, preciso de ajuda com meu pedido.');
+      window.open('https://wa.me/55' + phone + '?text=' + message, '_blank');
+    }
+
+    function startAutoUpdate() {
+      setInterval(function() {
+        updateOrderTime();
+      }, 30000);
+    }
+
+    document.addEventListener('DOMContentLoaded', loadOrderData);
+  </script>
+</body>
+</html>

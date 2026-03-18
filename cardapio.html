@@ -1,0 +1,379 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardápio - Master Burguer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-spacex">
+  <nav class="spacex-nav" role="navigation" aria-label="Menu principal">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="logo.png1.jpeg" alt="Master Burguer" class="logo-img">
+      </a>
+      <div class="nav-links">
+        <a href="cardapio.html">CARDÁPIO</a>
+        <a href="pedido.html">PEDIDO</a>
+        <a href="login.html">LOGIN</a>
+        <a href="cadastro.html">CADASTRO</a>
+      </div>
+      <button id="navCartBtn" class="nav-cart" aria-label="Abrir carrinho" onclick="toggleCart()">
+        🧺 <span class="cart-count">0</span>
+      </button>
+      <button class="nav-menu-toggle" aria-label="Menu mobile">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav> <!-- script carregado no final da página para evitar inicialização dupla -->
+  <main role="main">
+    <div class="menu-header">
+      <h2>🍔 Cardápio Master Burguer</h2>
+      <p class="menu-intro">Burgers com pegada street, ingredientes frescos e aquela cara de fast food moderno.</p>
+      <div class="menu-features">
+        <div class="feature-badge">🥩 100% Artesanal</div>
+        <div class="feature-badge">🌱 Ingredientes Frescos</div>
+        <div class="feature-badge">⚡ Entrega Rápida</div>
+        <div class="feature-badge">🎁 Ofertas Especiais</div>
+      </div>
+    </div>
+
+    <!-- Hambúrgueres -->
+    <section class="menu-category" aria-labelledby="hamburguers-title">
+      <h3 id="hamburguers-title" class="category-title">🍔 Hambúrgueres</h3>
+      <div class="menu-container" role="region" aria-label="Hambúrgueres" id="categoria-hamburgueres">
+        <!-- Itens fixos originais -->
+        <article class="menu-item" data-product-id="lahamburguesa-classico">
+          <div class="item-image">
+            <img src="outra.jpg" alt="Master Burguer Classico" loading="lazy">
+          </div>
+          <div class="item-content">
+            <h4>Master Burguer Classico</h4>
+            <a class="btn" href="">Personalizar hambúrguer</a>
+          </div>
+        </article>
+
+        <article class="menu-item" data-product-id="lahamburguesa-bacon">
+          <div class="item-image">
+            <img src="outra2.webp" alt="Master Burguer Bacon Brutal" loading="lazy">
+          </div>
+          <div class="item-content">
+            <h4>Master Burguer Bacon Brutal</h4>
+            <a class="btn" href="">Personalizar hambúrguer</a>
+          </div>
+        </article>
+
+        <article class="menu-item" data-product-id="lahamburguesa-veggie">
+          <div class="item-image">
+            <img src="outra1.jpg" alt="Master Burguer Veg Power" loading="lazy">
+          </div>
+          <div class="item-content">
+            <h4>Master Burguer Veg Power</h4>
+            <a class="btn" href="personalizar-burguer.html?id=lahamburguesa-veggie&nome=Master%20Burguer%20Veg%20Power&preco=27">Personalizar hambúrguer</a>
+          </div>
+        </article>
+
+        <article class="menu-item" data-product-id="lahamburguesa-picante">
+          <div class="item-image">
+            <img src="outra3.webp" alt="Master Burguer Fogo Picante" loading="lazy">
+          </div>
+          <div class="item-content">
+            <h4>Master Burguer Fogo Picante</h4>
+            <a class="btn" href="personalizar-burguer.html?id=lahamburguesa-picante&nome=Master%20Burguer%20Fogo%20Picante&preco=29">Personalizar hambúrguer</a>
+          </div>
+        </article>
+        <!-- Produtos dinâmicos do banco são adicionados abaixo via JS -->
+      </div>
+    </section>
+
+    <!-- Bebidas -->
+    <section class="menu-category" aria-labelledby="beverages-title">
+      <h3 id="beverages-title" class="category-title">🥤 Bebidas</h3>
+      <div class="menu-container" role="region" aria-label="Bebidas" id="categoria-bebidas">
+        <!-- Itens fixos originais -->
+        <article class="menu-item" data-product-id="coca">
+          <div class="item-image">
+            <img src="oi1.webp" alt="Refrigerantes" loading="lazy">
+          </div>
+          <div class="item-content">
+            <h4>Refrigerantes</h4>
+            <p>Escolha o sabor do refrigerante na tela de personalização.</p>
+            <a class="btn" href="personalizar-bebida.html">Personalizar</a>
+          </div>
+        </article>
+
+        <article class="menu-item" data-product-id="suco-laranja">
+          <div class="item-image">
+            <img src="oi.webp" alt="Sucos Naturais" loading="lazy">
+          </div>
+          <div class="item-content">
+            <h4>Sucos</h4>
+            <p>Veja os sabores de suco e personalize antes de adicionar ao carrinho.</p>
+            <a class="btn" href="personalizar-suco.html">Personalizar</a>
+          </div>
+        </article>
+
+        <article class="menu-item" data-product-id="molho-especial">
+          <div class="item-image">
+            <img src="oi2.webp" alt="Molhos" loading="lazy">
+          </div>
+          <div class="item-content">
+            <h4>Molhos</h4>
+            <p>Escolha um ou mais molhos na personalização.</p>
+            <a class="btn" href="personalizar-molho.html">Personalizar</a>
+          </div>
+        </article>
+        <!-- Produtos dinâmicos de Bebidas vindos do banco aparecem abaixo via JS -->
+      </div>
+    </section>
+
+    <!-- Sobremesas -->
+    <section class="menu-category" aria-labelledby="desserts-title">
+      <h3 id="desserts-title" class="category-title">🍰 Sobremesas</h3>
+      <div class="menu-container" role="region" aria-label="Sobremesas" id="categoria-sobremesas">
+        <!-- Itens fixos originais -->
+        <article class="menu-item">
+          <div class="item-image">
+            <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=400&h=250&fit=crop&crop=center&auto=format&q=80" alt="Brownie de Chocolate" loading="lazy">
+          </div>
+          <div class="item-content">
+            <h4>Brownie de Chocolate</h4>
+            <p>Brownie caseiro com calda de chocolate - 100g</p>
+            <p class="price">R$ 14,00</p>
+            <button class="btn" onclick="addToCart('brownie', 'Brownie de Chocolate', 14)">Adicionar ao Carrinho</button>
+          </div>
+        </article>
+
+        <article class="menu-item">
+          <div class="item-image">
+            <img src="açai.webp" alt="Açaí" loading="lazy">
+          </div>
+          <div class="item-content">
+            <h4>Açaí</h4>
+            <p>Açaí com granola e mel - 300ml</p>
+            <p class="price">R$ 18,00</p>
+            <button class="btn" onclick="addToCart('acai', 'Açaí', 18)">Adicionar ao Carrinho</button>
+          </div>
+        </article>
+        <!-- Produtos dinâmicos de Sobremesas vindos do banco aparecem abaixo via JS -->
+      </div>
+    </section>
+
+    
+  </main>
+
+  <!-- Carrinho Flutuante -->
+  <div id="cartFloat" class="cart-float cart-float-panel" aria-hidden="true">
+    <div class="cart-header">
+      <span class="cart-summary-count">0 itens</span>
+      <h3>🛒 Carrinho</h3>
+      <button class="cart-close" onclick="toggleCart()" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total cart-total-row">
+        <strong>Total</strong>
+        <span>R$ <span class="cart-total-value" id="cartTotal">0,00</span></span>
+      </div>
+      <p class="cart-total-note">Taxas e entrega calculadas no checkout</p>
+      <div class="cart-actions">
+        <button class="cart-btn-checkout" onclick="goToCheckout()">Finalizar Pedido</button>
+        <button class="cart-btn-continue" onclick="toggleCart()">Continuar Comprando</button>
+        <button class="cart-btn-clear" onclick="clearCart()">Limpar Carrinho</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Master Burguer - Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    window.PRODUCT_IMAGE_MAP = Object.assign({}, window.PRODUCT_IMAGE_MAP || {}, {
+      "lahamburguesa-classico": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=85",
+      "lahamburguesa-bacon": "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=1600&q=85",
+      "lahamburguesa-veggie": "https://images.unsplash.com/photo-1520072959219-c595dc870360?auto=format&fit=crop&w=1600&q=85",
+      "lahamburguesa-picante": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1600&q=85",
+      "coca": "https://images.unsplash.com/photo-1581636625402-29b2a704ef13?auto=format&fit=crop&w=1600&q=85",
+      "pepsi": "https://images.unsplash.com/photo-1610873167013-2dd675d30ef4?auto=format&fit=crop&w=1600&q=85",
+      "guarana": "https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=1600&q=85",
+      "suco-laranja": "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=1600&q=85",
+      "suco-morango": "https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=1600&q=85",
+      "suco-maca": "https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?auto=format&fit=crop&w=1600&q=85",
+      "agua-coco": "coco2.png", // Imagem local para água de coco       
+      "brownie": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1600&q=85",
+      "acai": "açai.webp",
+      "açai": "açai.webp",
+      "molho-especial": "https://images.unsplash.com/photo-1472476443507-c7a5948772fc?auto=format&fit=crop&w=1600&q=85",
+      "molho-barbecue": "https://images.unsplash.com/photo-1606850246025-7fd17e7b0f1f?auto=format&fit=crop&w=1600&q=85"
+    });
+
+    const productImageMap = window.PRODUCT_IMAGE_MAP;
+
+    function createFallbackImage(label) {
+      const safeLabel = String(label || "Produto")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+      const svg = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">',
+        '  <defs>',
+        '    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">',
+        '      <stop offset="0%" stop-color="#171717"/>',
+        '      <stop offset="100%" stop-color="#5c2c0c"/>',
+        "    </linearGradient>",
+        "  </defs>",
+        '  <rect width="400" height="250" fill="url(#bg)"/>',
+        '  <circle cx="90" cy="64" r="82" fill="rgba(255,140,51,0.14)"/>',
+        '  <circle cx="320" cy="210" r="90" fill="rgba(255,140,51,0.10)"/>',
+        '  <text x="200" y="110" text-anchor="middle" font-size="34" font-weight="700" font-family="Arial, sans-serif" fill="#ffb66f">MASTER</text>',
+        '  <text x="200" y="155" text-anchor="middle" font-size="18" font-weight="700" font-family="Arial, sans-serif" fill="#ffffff">' + safeLabel + "</text>",
+        "</svg>"
+      ].join("");
+
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function parseAddButton(button) {
+      const onclickValue = button.getAttribute("onclick") || "";
+      const match = onclickValue.match(/addToCart\('([^']+)',\s*'([^']+)',\s*([0-9.]+)\)/);
+
+      if (!match) {
+        return null;
+      }
+
+      return {
+        id: match[1],
+        name: match[2],
+        price: Number(match[3])
+      };
+    }
+
+    function applyProductImages() {
+      document.querySelectorAll(".menu-item").forEach(function (card) {
+        const img = card.querySelector(".item-image img");
+        const button = card.querySelector('button[onclick*="addToCart"]');
+        const productId = card.dataset.productId || "";
+        const title = card.querySelector("h4");
+        const label = title ? title.textContent.trim() : (img ? img.getAttribute("alt") : "Produto");
+
+        if (!img) {
+          return;
+        }
+
+        const parsed = button ? parseAddButton(button) : null;
+        const mappedImage = productImageMap[productId] || (parsed ? productImageMap[parsed.id] : "");
+        if (mappedImage) {
+          img.src = mappedImage;
+        }
+        img.alt = label;
+        img.addEventListener("error", function handleError() {
+          img.src = createFallbackImage(label);
+          img.removeEventListener("error", handleError);
+        });
+      });
+    }
+
+    function enhanceMenuCards() {
+      document.querySelectorAll(".menu-item").forEach(function (card, index) {
+        const title = card.querySelector("h4");
+        const price = card.querySelector(".price");
+
+        card.style.setProperty("--card-delay", String(index * 70) + "ms");
+
+        if (title && price && !card.querySelector(".item-quick-meta")) {
+          const quickMeta = document.createElement("div");
+          quickMeta.className = "item-quick-meta";
+          quickMeta.innerHTML = '<span class="item-tag">Mais pedido</span><span class="item-start">Preparo rapido</span>';
+          title.insertAdjacentElement("afterend", quickMeta);
+        }
+      });
+    }
+
+    async function carregarProdutos() {
+      try {
+        const resposta = await fetch('produtos-api.php');
+        const data = await resposta.json();
+        if (!data.ok || !Array.isArray(data.produtos)) {
+          return;
+        }
+
+        const mapCategoriaId = {
+          'Hambúrgueres': 'categoria-hamburgueres',
+          'Hamburguers': 'categoria-hamburgueres',
+          'Bebidas': 'categoria-bebidas',
+          'Sobremesas': 'categoria-sobremesas'
+        };
+
+        data.produtos.forEach(function (p, index) {
+          const containerId = mapCategoriaId[p.categoria] || 'categoria-hamburgueres';
+          const container = document.getElementById(containerId);
+          if (!container) return;
+
+          const card = document.createElement('article');
+          card.className = 'menu-item';
+          card.style.setProperty('--card-delay', String(index * 70) + 'ms');
+
+          const precoNumber = Number(p.preco || 0);
+          const precoFormatado = precoNumber.toFixed(2).replace('.', ',');
+
+          const imgSrc = p.imagem && String(p.imagem).trim() !== ''
+            ? p.imagem
+            : createFallbackImage(p.nome);
+
+          const nomeSeguro = String(p.nome || '').replace(/'/g, "\\'");
+
+          let acaoHtml = '';
+          const acao = (p.acao || 'auto');
+
+          const isBurger = containerId === 'categoria-hamburgueres';
+          const usarPersonalizarBurger = (acao === 'burger') || (acao === 'auto' && isBurger);
+
+          if (usarPersonalizarBurger) {
+            const query = encodeURI('id=prod-' + p.id + '&nome=' + (p.nome || '') + '&preco=' + precoNumber);
+            acaoHtml = '<a class="btn" href="personalizar-burguer.html?' + query + '">Personalizar hambúrguer</a>';
+          } else if (acao === 'refrigerante') {
+            acaoHtml = '<a class="btn" href="personalizar-bebida.html">Personalizar</a>';
+          } else if (acao === 'suco') {
+            acaoHtml = '<a class="btn" href="personalizar-suco.html">Personalizar</a>';
+          } else if (acao === 'molho') {
+            acaoHtml = '<a class="btn" href="personalizar-molho.html">Personalizar</a>';
+          } else {
+            acaoHtml = '<button class="btn" onclick="addToCart(\\'prod-' + p.id + '\\', \\''
+              + nomeSeguro + '\\',' + precoNumber + ')">Adicionar ao Carrinho</button>';
+          }
+
+          card.innerHTML = [
+            '<div class="item-image">',
+            '  <img src="' + imgSrc + '" alt="' + (p.nome || '') + '" loading="lazy">',
+            '</div>',
+            '<div class="item-content">',
+            '  <h4>' + (p.nome || '') + '</h4>',
+            p.descricao ? '  <p>' + p.descricao + '</p>' : '',
+            '  <p class="price">R$ ' + precoFormatado + '</p>',
+             '  ' + acaoHtml,
+            '</div>'
+          ].join('');
+
+          container.appendChild(card);
+        });
+      } catch (e) {
+        console.error('Erro ao carregar produtos do banco:', e);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      carregarProdutos().then(function () {
+        applyProductImages();
+        enhanceMenuCards();
+      });
+    });
+  </script>
+  <script src="cart.js" defer></script>
+</body>
+</html>
